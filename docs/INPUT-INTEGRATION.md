@@ -153,6 +153,7 @@ lifetime instead; the failure was not suppressed. Private build logs:
 `/tmp/opencode/espanso-build{,2}.log`. Repository-check evidence:
 `/tmp/opencode/espanso-repo-check.log`.
 
-No new image boot, expansion, actual evdev/uinput access, service lifecycle,
-lock safety, hotplug or Kanata/ydotool combination was tested in this pass.
-These remain integration work; the build does not prove runtime readiness.
+That build pass did not test runtime readiness. Subsequent
+[enforcing-VM checks](INPUT-VM.md) verified WezTerm expansion and session
+lifecycle, and confirmed the restart requirement for a hotplugged keyboard.
+Browser, lock-time expansion and Kanata/ydotool combination tests remain open.
