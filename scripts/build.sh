@@ -30,5 +30,9 @@ podman run --rm --network=none --entrypoint /usr/bin/rpm "$image" \
 test -s output/rpms.txt
 # UWSM is staged from source and is absent from the RPM inventory.
 uwsm=$(podman run --rm --network=none --entrypoint /usr/bin/uwsm "$image" --version)
+podman run --rm --network=none --entrypoint /usr/bin/cat "$image" \
+    /usr/share/fedora-atomic-niri/external.json > output/external.json
+podman run --rm -i --network=none --entrypoint /usr/bin/bash "$image" \
+    < scripts/check-codecs.sh > output/codecs.txt
 printf 'revision=%s\nbase=%s:%s\nplatform_digest=%s\nsource_install=%s\n' \
     "$revision" "$repo" "$FEDORA_VERSION" "$digest" "$uwsm" | tee output/build.txt

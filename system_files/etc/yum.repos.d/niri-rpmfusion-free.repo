@@ -1,0 +1,17 @@
+[niri-rpmfusion-free]
+name=RPM Fusion Free (approved multimedia subset)
+baseurl=https://download1.rpmfusion.org/free/fedora/releases/$releasever/Everything/$basearch/os/
+enabled=0
+gpgcheck=1
+gpgkey=file:///usr/share/pki/rpm-gpg/niri-rpmfusion-free.gpg
+skip_if_unavailable=False
+includepkgs=ffmpeg,ffmpeg-libs,libavdevice,libva-intel-driver,mesa-va-drivers-freeworld,gstreamer1-plugins-bad-freeworld,gstreamer1-plugins-ugly,libde265,svt-hevc-libs,vvenc-libs,x264-libs,x265-libs
+
+[niri-rpmfusion-free-updates]
+name=RPM Fusion Free Updates (approved multimedia subset)
+baseurl=https://download1.rpmfusion.org/free/fedora/updates/$releasever/$basearch/
+enabled=0
+gpgcheck=1
+gpgkey=file:///usr/share/pki/rpm-gpg/niri-rpmfusion-free.gpg
+skip_if_unavailable=False
+includepkgs=ffmpeg,ffmpeg-libs,libavdevice,libva-intel-driver,mesa-va-drivers-freeworld,gstreamer1-plugins-bad-freeworld,gstreamer1-plugins-ugly,libde265,svt-hevc-libs,vvenc-libs,x264-libs,x265-libs

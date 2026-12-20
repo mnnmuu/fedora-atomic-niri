@@ -1,6 +1,7 @@
 # M3 external-source investigation
 
-Research only, 2026-12-20. No source below is approved by this document.
+Research snapshot, 2026-12-20. Subsequent owner approval and implementation
+scope are recorded in [ADR 0007](decisions/0007.md).
 No repository was enabled, package installed, service activated or device
 permission changed. M2 remains in draft PR #3. Versions below are observations,
 not install inputs. Revalidate metadata and transactions before implementation.
@@ -146,8 +147,8 @@ Observed COPR key fingerprints:
 - Yazi: `FA32FC04C04FD33AE5924F4CBC2926706C3C5E76`
 
 The RPM Fusion key came from its HTTPS release RPM; signatures validated
-against that bundled key. Independently authenticate its full fingerprint
-before approval. Signatures verified with co-hosted keys establish consistency,
+against that bundled key. Its full fingerprint was subsequently confirmed
+on RPM Fusion's published key page (ADR 0007). Signatures verified with co-hosted keys establish consistency,
 not independent proof of ownership. No complete external dependency transaction,
 binary runtime compatibility, preview or physical GPU test was performed.
 

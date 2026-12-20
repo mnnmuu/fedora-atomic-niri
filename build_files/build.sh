@@ -22,3 +22,21 @@ test -x /usr/bin/dbus-update-activation-environment
 python3 -c 'import dbus, xdg.DesktopEntry'
 uwsm --version
 niri validate -c /etc/niri/config.kdl
+
+# Owner-approved M3 sources; do not consume candidate manifests wholesale.
+python3 /ctx/build_files/external.py
+install -Dm0644 /ctx/system_files/etc/yum.repos.d/niri-rpmfusion-free.repo \
+    /etc/yum.repos.d/niri-rpmfusion-free.repo
+# M2 contains no Fedora FFmpeg libraries. Fail rather than erase unexpected packages.
+dnf5 -y --repo=fedora --repo=updates --repo=niri-rpmfusion-free \
+    --repo=niri-rpmfusion-free-updates --setopt=install_weak_deps=False install \
+    ffmpeg libva-intel-driver mesa-va-drivers-freeworld \
+    gstreamer1-plugin-libav gstreamer1-plugin-dav1d gstreamer1-plugins-good \
+    gstreamer1-plugins-bad-freeworld gstreamer1-plugins-ugly file
+test -f /usr/lib64/dri/i965_drv_video.so
+test -f /usr/lib64/dri-freeworld/radeonsi_drv_video.so
+wezterm --version
+yazi --version
+ya --version
+kanata --version
+ffmpeg -version

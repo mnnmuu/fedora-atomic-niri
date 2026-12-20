@@ -6,6 +6,8 @@ check:
     shellcheck -x build_files/*.sh scripts/*.sh
     for script in build_files/*.sh scripts/*.sh; do bash -n "$script" || exit 1; done
     python3 -m ast scripts/vm-session.py > /dev/null
+    python3 -m ast build_files/external.py > /dev/null
+    python3 -m json.tool build_files/external.json > /dev/null
 
 build: check
     bash scripts/build.sh

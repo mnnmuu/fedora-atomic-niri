@@ -26,3 +26,19 @@ dnf5 --repo=fedora --repo=updates repoquery --available --whatprovides /usr/bin/
 The [M3 source investigation](M3-SOURCES.md) records external-source options,
 Haswell driver requirements, codec decisions and outstanding approval gates.
 It does not authorize adding repositories or installing the full inventory.
+
+## M3 approved-source implementation
+
+[ADR 0007](decisions/0007.md) records the subsequent owner approval.
+`build_files/external.json` pins WezTerm RPMs, Yazi/Kanata archives, licenses
+and signing keys. The build installs the scoped FFmpeg, i965, Mesa freeworld
+and GStreamer set with signature checks on and no removals. External
+repos stay disabled except during that transaction. `output/external.json`
+supplements RPM inventory and SBOM; it must accompany audit records.
+`output/codecs.txt` records generated software encode/decode round-trips
+and GStreamer plugin registration.
+
+M3 is **not complete**. Yazi currently has `file`, FFmpeg and its binaries,
+not the full optional preview/search tool set. Other requested applications,
+CLI tools, portals, audio and services still need installation and integration
+tests. Kanata is installed but inactive; device permissions are unchanged.
