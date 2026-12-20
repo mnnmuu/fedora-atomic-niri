@@ -75,9 +75,48 @@ filesystem integrity under power loss, signature enforcement or rollback.
 - The deliberate `invalid_bootcinstall_testlabel_t` probe is separate from
   these file-access AVCs.
 
-The busy mount's root cause and the appropriate upstream bootupd/policy
-fix remain unresolved. Do not suppress these warnings or treat a QEMU
-zero exit status as proof that all filesystems unmounted.
+### Controlled shutdown tests
+
+Offline QEMU snapshots of the same M3 disk used a separate diagnostic
+serial port, SELinux enforcing, systemd 262.2-1.fc45 and glibc 2.44-3.fc45.
+The following private evidence directories are under `/tmp/opencode`.
+
+| Snapshot | Change before poweroff | Observed result |
+|---|---|---|
+| `probe-5qy1blvk` | Baseline with systemd debug logging | `/etc` busy; one mount left |
+| `probe-5pm77uek` | Bind `/etc/ld.so.cache` onto itself | Busy mount followed the cache file; one mount left |
+| `probe-_odrxql3` | Move cache aside in the disposable snapshot | systemd reported all filesystems detached |
+
+These controls isolate the dynamic loader cache as a trigger. PID 1 mapped
+a deleted cache at runtime, but that observation predates shutdown and does
+not identify the final holder. The [systemd unmount diagnostic](https://github.com/systemd/systemd/blob/v262.2/src/shutdown/umount.c)
+checks open file descriptors; it cannot rule out a memory mapping.
+The warning also occurred on the base-only M1 VM. Keep the cache in the
+image: Mesa freeworld ships `/etc/ld.so.conf.d/mesa-freeworld-lib64.conf`
+and depends on loader selection. No cache removal or shutdown override
+is proposed. A normal boot still needs a clean-unmount retest after a fix.
+
+### Bootloader metadata labels
+
+[Fedora 45 file contexts](https://github.com/fedora-selinux/selinux-policy/blob/f45/policy/modules/kernel/files.fc)
+map the older `/sysroot/.aleph-version.json` to `root_t`. [Bootupd](https://github.com/coreos/bootupd/blob/main/src/aleph.rs)
+reads `/sysroot/.bootc-aleph.json` instead. The [upstream domain policy](https://github.com/fedora-selinux/selinux-policy/blob/rawhide/policy/modules/contrib/bootupd.te)
+includes root-file reads, boot-file management and a permissive `bootupd_t`.
+
+In `probe-enhu2_13`, a read-only bind mount of a copy of the aleph file
+labeled `root_t` exposed separate `bootupctl status` denials on
+`/boot/bootupd-state.json`. Its actual `default_t` differs from the installed
+policy's `boot_t`. `restorecon` reported a read-only filesystem in
+`probe-e7rusxnd`; check labels even when the command exits successfully.
+In `probe-x7mg32qr`, read-only copies with `root_t` for aleph and `boot_t`
+for state allowed `bootupctl status` to report the expected aleph version
+with no journal AVCs for that invocation's PID. Earlier boot-time AVCs
+remained visible. This tests status reads only, with no bootloader writes.
+
+Neither source file nor the image policy was changed. Follow up on the
+missing Fedora context and installer labeling separately. Verify a fresh
+installation and normal `bootloader-update.service` before calling this
+fixed. Do not grant general `default_t` access or suppress warnings.
 
 ## Guest pull-time trust test
 
