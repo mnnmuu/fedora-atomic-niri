@@ -57,3 +57,23 @@ test "$(espanso --version)" = \
 # This directory and generated unit-verification state are on the build's tmpfs.
 runtime=$(mktemp -d)
 XDG_RUNTIME_DIR="$runtime" systemd-analyze --user verify /usr/lib/systemd/user/espanso.service
+
+# Opt-in input services run as their named owner, not root or the login user's groups.
+dnf5 -y --repo=fedora --repo=updates --setopt=install_weak_deps=False install ydotool
+install -Dm0644 /ctx/system_files/usr/lib/sysusers.d/niri-input.conf \
+    /usr/lib/sysusers.d/niri-input.conf
+systemd-sysusers /usr/lib/sysusers.d/niri-input.conf
+install -Dm0644 /ctx/system_files/usr/lib/udev/rules.d/80-niri-input.rules \
+    /usr/lib/udev/rules.d/80-niri-input.rules
+for service in kanata ydotool; do
+    install -Dm0644 "/ctx/system_files/usr/lib/systemd/system/$service@.service" \
+        "/usr/lib/systemd/system/$service@.service"
+done
+install -Dm0644 /ctx/system_files/usr/lib/environment.d/60-niri-ydotool.conf \
+    /usr/lib/environment.d/60-niri-ydotool.conf
+# The packaged daemon is a root service with a shared default socket. Use the template.
+systemctl mask ydotool.service
+test "$(systemctl is-enabled ydotool.service)" = masked
+test -z "$(getcap /usr/bin/kanata /usr/bin/ydotool /usr/bin/ydotoold)"
+udevadm verify /usr/lib/udev/rules.d/80-niri-input.rules
+systemd-analyze verify /usr/lib/systemd/system/kanata@.service /usr/lib/systemd/system/ydotool@.service

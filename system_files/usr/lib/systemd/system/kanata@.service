@@ -1,0 +1,30 @@
+[Unit]
+Description=Kanata keyboard remapper for %i
+Documentation=https://github.com/jtroo/kanata
+After=systemd-udev-trigger.service systemd-modules-load.service
+
+[Service]
+User=%i
+SupplementaryGroups=niri-keyboard niri-uinput
+WorkingDirectory=~
+ExecStart=/usr/bin/kanata --cfg .config/kanata/kanata.kbd --no-wait
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=5
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+DevicePolicy=closed
+DeviceAllow=char-input rw
+DeviceAllow=/dev/uinput rw
+
+[Install]
+WantedBy=multi-user.target

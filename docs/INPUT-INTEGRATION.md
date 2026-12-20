@@ -106,6 +106,41 @@ process. The image unit stops with `graphical-session.target`; its service
 must be allowed to gain the approved file capability. Do not run it as root.
 This is separate from Kanata/ydotool integration, which remains unfinished.
 
+## Kanata and ydotool service setup
+
+[ADR 0009](decisions/0009.md) defines opt-in system templates running as the
+named owner with service-only device groups. After booting an image that
+contains this integration, copy your config to
+`~/.config/kanata/kanata.kbd`, then enable the instances:
+
+```sh
+sudo systemctl enable --now "kanata@$USER.service" "ydotool@$USER.service"
+```
+
+No login-account group changes or system-file edits are needed. The packaged
+root `ydotool.service` is intentionally masked; use the per-owner instance.
+The Niri session's environment supplies `YDOTOOL_SOCKET` automatically.
+For an unrelated TTY/non-graphical environment, pass it per invocation:
+
+```sh
+YDOTOOL_SOCKET="/run/ydotool-$USER/socket" ydotool type example
+```
+
+Keep Kanata's default `kanata` output name and omit device allowlists for
+all-keyboard discovery. Its standard output and Espanso/ydotool output are
+excluded from the service's keyboard group to avoid feedback.
+Start/restart Espanso **after** Kanata creates its output keyboard.
+
+Unlike Espanso, these system services can run at boot before login and remain
+active through logout/lock. This is not per-seat isolation or a claim of
+safe operation with mutually untrusted simultaneous users. Both remain
+disabled until explicitly enabled; an invalid personal config is not replaced
+silently. To stop and disable them:
+
+```sh
+sudo systemctl disable --now "kanata@$USER.service" "ydotool@$USER.service"
+```
+
 Do not promise all three programs work together until an enforcing VM tests:
 
 - Config-only user setup and service enable/start without system-file edits.
