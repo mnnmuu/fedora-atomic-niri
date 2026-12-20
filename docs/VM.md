@@ -1,5 +1,9 @@
 # M2: offline boot check
 
+For post-M2 persistent-overlay diagnostics and the blocked signature/update
+test, see [foundation validation](FOUNDATION-VALIDATION.md). The snapshot
+commands below remain the original M1/M2 tests, not persistence checks.
+
 Use a non-root x86_64 account with KVM, rootless Podman, QEMU, OVMF,
 virtiofsd, Bash, Just and Cosign. Allow 4 GiB guest RAM during installation
 and room for a 24 GiB sparse disk under the user's cache. No libvirt domain,

@@ -2,7 +2,9 @@
 
 M0 and M1 completed on 2026-12-20 ([evidence](BOOTSTRAP.md#first-publication)).
 M2 passed locally on 2026-12-20 ([VM evidence and open issues](VM.md#m2-results)).
-CI validation and publication of the M2 build remain pending.
+M2 is merged through PR #3. Scoped M3 PR #4 now targets main and its
+post-retarget CI passed; see [M3 validation](M3-VALIDATION.md).
+Publication of the expanded image remains unapproved.
 
 - M0: Overlay bootstrap docs on upstream template; review conflicts and commit.
 - M1: Verify Fedora release/tag and template compatibility; build minimal bootc image, validate, sign and publish testing digest to GHCR.

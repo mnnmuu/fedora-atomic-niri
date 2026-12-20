@@ -69,3 +69,27 @@ Yazi or Kanata as standalone packages; keep the supplemental provenance.
 Browser playback, actual input remapping, WezTerm GUI/Yazi previews,
 host signature policy, reboot persistence, rollback and hardware decode
 remain separate work. M3's full inventory is not complete.
+
+## Post-M2 integration review
+
+After the owner merged M2 through PR #3, PR #4 was retargeted to `main`.
+Merge commit `4c5dcf1` reconciled the squash-merge ancestry without changing
+the previous M3 head's tracked file contents. No history rewrite, PR merge,
+publication approval or signing change was performed.
+
+[CI run 50645744260](https://github.com/mnnmuu/fedora-atomic-niri/actions/runs/50645744260)
+passed in 2m45s at head `4c5dcf1`, test merge
+`4debea1918c0a119a4213b4532ec3b88db6d27af`. Publication was skipped.
+Downloaded build records matched the previously recorded base digest,
+823-RPM inventory hash, external manifest and all codec results. This is
+not evidence of binary identity with the VM input.
+
+Local `just check`, `actionlint` and `git diff --check` passed. Nine cached
+external inputs matched the manifest's SHA-256 pins; this did not recheck
+current upstream availability. Review confirmed exact ZIP-member reads,
+mandatory RPM signatures, `localpkg_gpgcheck=True`, disabled-by-default
+allowlisted RPM Fusion Free repositories and unchanged CI publication gates.
+
+See the [foundation follow-up](FOUNDATION-VALIDATION.md) for persistent-VM
+diagnostics and the blocked guest pull-time trust/update test. Publication
+remains unapproved.
