@@ -1,6 +1,6 @@
 # Bootstrap runbook
 
-Use native Linux x86_64, Git, Bash, Just 1.60.0, ShellCheck, jq, Skopeo and
+Use native Linux x86_64, Git, Bash, Python 3, Just 1.60.0, ShellCheck, jq, Skopeo and
 rootless Podman 5 with subordinate IDs configured. On a clean checkout:
 
 ```sh
@@ -12,9 +12,12 @@ cat output/build.txt
 less output/rpms.txt
 ```
 
-The build needs network access to Quay. It runs bootc lint and checks Fedora
+The build needs Quay, Fedora mirrors and GitHub codeload for
+[pinned UWSM](decisions/0006.md). It runs strict bootc lint and checks Fedora
 identity and release. Local edits are included in the context even though the
-revision label identifies HEAD. There is no package transaction or system overlay yet.
+revision label identifies HEAD. The [M2 package transaction](PACKAGES.md)
+and session defaults are applied at build time. UWSM's version appears in
+`output/build.txt` alongside the input image and revision.
 CI also scans the OCI archive with Syft (release SHA-256 checked against GitHub)
 and saves SPDX JSON, the base index, build metadata and RPM inventory as `build-record`.
 Review the [runner inventory](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2604-Readme.md)
@@ -74,5 +77,22 @@ ref=ghcr.io/mnnmuu/fedora-atomic-niri@sha256:REPLACE_WITH_64_HEX_DIGITS
 cosign verify --new-bundle-format=false --key cosign.pub "$ref"
 ```
 
-This verifies the signed digest only. Host policy enforcement, boot and rollback
-need separate VM tests. To pause publication, `gh variable delete PUBLISH_TESTING`.
+This verifies the signed digest only. Host enforcement and rollback need
+separate VM tests. To pause publication, `gh variable delete PUBLISH_TESTING`.
+
+## First publication
+
+On 2026-12-20, [PR validation](https://github.com/mnnmuu/fedora-atomic-niri/actions/runs/50611164625)
+and [main validation](https://github.com/mnnmuu/fedora-atomic-niri/actions/runs/50611843835)
+passed without publication. The approved [manual run](https://github.com/mnnmuu/fedora-atomic-niri/actions/runs/50612119759)
+built revision `9266a002d4c59fe0def15e7e32f9ed7aa9920e59` from the amd64
+digest in [ADR 0004](decisions/0004.md), recorded 540 RPMs and an SPDX 2.3
+SBOM, signed the candidate and advanced `testing`. Anonymous GHCR manifest
+and config retrieval confirmed the digest, platform and revision. Cosign
+3.1.5 verified the claims, signature and transparency log evidence locally.
+The legacy bundle flag is deprecated; review before upgrading.
+
+```sh
+ref=ghcr.io/mnnmuu/fedora-atomic-niri@sha256:1d61b485076b79cdccd523e9601fd417eee683d908c9161f8c29b31f68176f70
+cosign verify --new-bundle-format=false --key "$HOME/.local/share/fedora-atomic-niri/cosign.pub" "$ref"
+```

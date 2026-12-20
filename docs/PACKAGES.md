@@ -1,3 +1,24 @@
 # Package policy
 
 Files under packages/ describe requested software or capabilities, not yet verified RPM names. Resolve each against the target release before installing. Keep required and candidate entries separate; candidates need review before inclusion. Prefer official Fedora packages; document RPM Fusion and any approved external source. Verify dependency resolution and record installed RPM inventory. Do not assume a missing package can be replaced by an unrelated one. Resolve multimedia swaps explicitly and test thumbnailers, portals and GPU decoding. Avoid unnecessary host development dependencies; use containers for rapidly changing agent tools.
+
+## M2 resolution
+
+Fedora 45 x86_64 metadata on 2026-12-20 listed `niri` 26.04-5.fc45,
+`greetd` and `greetd-selinux` 0.10.3-12.fc45, `tuigreet` 0.9.1-8.fc45
+and `swaylock` 1.8.6-1.fc45. These are observations, not version locks.
+The transaction in `build_files/build.sh` uses Fedora and Updates with
+weak dependencies disabled. It includes the Mesa EGL/DRI and GLES stack,
+`dbus-tools` for Niri's activation environment import and UWSM's Python
+D-Bus and XDG bindings. Fedora's Niri RPM requires `xwayland-satellite >= 0.7`
+even with weak dependencies disabled; it is present as a dependency.
+See [ADR 0006](decisions/0006.md)
+for the approved UWSM source exception and its separate build dependencies.
+
+Recheck inside the configured Fedora base:
+
+```sh
+dnf5 --repo=fedora --repo=updates repoquery --available --latest-limit=1 \
+  niri greetd greetd-selinux tuigreet swaylock '*uwsm*'
+dnf5 --repo=fedora --repo=updates repoquery --available --whatprovides /usr/bin/uwsm
+```

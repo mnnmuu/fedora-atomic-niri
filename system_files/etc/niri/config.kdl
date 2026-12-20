@@ -1,0 +1,7 @@
+// System fallback. Personal key bindings belong in ~/.config/niri/config.kdl.
+binds {
+    Super+Alt+L repeat=false { spawn "swaylock"; }
+    Super+Shift+E repeat=false { spawn "uwsm" "stop"; }
+    Super+Q repeat=false { close-window; }
+    Super+O repeat=false { toggle-overview; }
+}
