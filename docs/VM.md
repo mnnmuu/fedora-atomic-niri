@@ -1,6 +1,6 @@
 # M2: offline boot check
 
-For post-M2 persistent-overlay diagnostics and the blocked signature/update
+For post-M2 persistent-overlay diagnostics and the signed switch/rollback
 test, see [foundation validation](FOUNDATION-VALIDATION.md). The snapshot
 commands below remain the original M1/M2 tests, not persistence checks.
 

@@ -79,7 +79,7 @@ The busy mount's root cause and the appropriate upstream bootupd/policy
 fix remain unresolved. Do not suppress these warnings or treat a QEMU
 zero exit status as proof that all filesystems unmounted.
 
-## Guest pull-time trust test: blocked
+## Guest pull-time trust test
 
 The installed image has no `/etc/containers/policy.json`; its vendor default
 in `/usr/share/containers/policy.json` accepts generic images without
@@ -92,7 +92,7 @@ In a separate VM overlay only, the test installed a default-reject
 for that repository. Digest references avoid relying on mutable tag identity.
 These policy changes are **not installed in the project image or host**.
 
-Results:
+Initial run (shared serial console):
 
 1. `bootc switch --enforce-container-sigpolicy --download-only
    quay.io/fedora/fedora-bootc:45` failed explicitly as rejected by policy.
@@ -119,9 +119,39 @@ The unsymbolized backtrace does not establish the cause of the abort.
 Private evidence: `/tmp/opencode/m3-trust-cs3ue8pq/{boot0,diagnostic}.log`.
 Do not publish the core or complete guest logs without reviewing for private data.
 
-This is a partial negative policy test, **not completed host signature
-enforcement or update/rollback validation**. Wrong-key and unsigned-image
-cases within the trusted repository also remain untested.
+### Crash diagnosis and successful retry
+
+Fedora debuginfod supplied symbols for `/usr/bin/bootc` build ID
+`b6de95c7102a4d12325589251e67353b9e4f936c`. Mapping the original core's
+module offsets with `eu-addr2line` places `0xf99cb0` in Rust's stderr
+printing path and `0x602de7` in `deploy::stage` at
+[utils.rs:201](https://github.com/bootc-dev/bootc/blob/v1.17.1/crates/lib/src/utils.rs#L201),
+an `eprint!` in the progress helper. The last visible download progress
+therefore did not identify the crash site. A serial getty took over ttyS0
+while the command was running. Loss of stderr is the leading explanation;
+the original I/O error was not captured.
+
+On a fresh overlay, move the test unit's stdout and stderr to a dedicated
+`ttyS1`, leaving the boot console and getty on `ttyS0`. With
+`RUST_BACKTRACE=full RUST_LOG=info`, the same enforced `--retain` switch
+passed. Private evidence: `/tmp/opencode/m3-trust-q7bifqmd/test{0,1,2}.log`.
+The out-of-scope pull failed by policy. The signed M1 digest staged and
+booted with M3 listed as rollback. `bootc rollback` set `rollbackQueued`
+to true; the next boot returned to the original M3 digest with M1 listed
+as rollback. SELinux was enforcing at each boot.
+
+A second fresh overlay repeated all three boots on `ttyS1` without extra
+Rust logging. With an unrelated public key in the guest policy, the same
+M1 digest failed with `cryptographic signature verification failed: invalid
+signature` and no staged deployment. Restoring the project public key
+allowed staging and booting M1, followed by rollback to the exact M3 digest.
+Private evidence: `/tmp/opencode/m3-trust-rt11cy66/test{0,1,2}.log`.
+
+This verifies a signed switch to an older published digest and rollback to
+the pre-existing local deployment. It does not authenticate that unsigned
+local deployment, exercise a forward upgrade to a newer signed release,
+or configure production policy. Unsigned in-repository rejection remains
+untested. No signature or publication settings were changed.
 
 References checked against current upstream documentation and installed CLI help:
 

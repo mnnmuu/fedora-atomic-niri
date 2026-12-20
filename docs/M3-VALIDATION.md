@@ -91,5 +91,5 @@ mandatory RPM signatures, `localpkg_gpgcheck=True`, disabled-by-default
 allowlisted RPM Fusion Free repositories and unchanged CI publication gates.
 
 See the [foundation follow-up](FOUNDATION-VALIDATION.md) for persistent-VM
-diagnostics and the blocked guest pull-time trust/update test. Publication
+diagnostics and the guest signed switch and rollback. Publication
 remains unapproved.
