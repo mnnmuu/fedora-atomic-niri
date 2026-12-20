@@ -36,7 +36,7 @@ and GStreamer set with signature checks on and no removals. External
 repos stay disabled except during that transaction. `output/external.json`
 supplements RPM inventory and SBOM; it must accompany audit records.
 `output/codecs.txt` records generated software encode/decode round-trips
-and GStreamer plugin registration.
+and GStreamer plugin registration. See [validation evidence](M3-VALIDATION.md).
 
 M3 is **not complete**. Yazi currently has `file`, FFmpeg and its binaries,
 not the full optional preview/search tool set. Other requested applications,
