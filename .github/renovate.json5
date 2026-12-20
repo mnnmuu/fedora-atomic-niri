@@ -8,15 +8,9 @@
 
   "packageRules": [
     {
-      "automerge": true,
-      "matchUpdateTypes": ["pin", "pinDigest"]
-    },
-    // This prevents the default demo image used in ublue-os/image-template
-    // from being pinned as it serves no purpose there
-    {
       "matchDatasources": ["docker"],
-      "matchPackageNames": ["ghcr.io/ublue-os/bazzite"],
-      "pinDigests": false
+      "matchPackageNames": ["quay.io/fedora/fedora-bootc"],
+      "enabled": false
     },
     {
       "enabled": false,

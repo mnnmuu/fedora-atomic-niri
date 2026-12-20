@@ -1,0 +1,11 @@
+# Requested capabilities; resolve exact RPM names before use.
+niri
+uwsm
+greetd
+tuigreet
+kanata
+waybar
+rofi
+swaync
+wlsunset
+copyq

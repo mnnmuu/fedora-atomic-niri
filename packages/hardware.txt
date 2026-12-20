@@ -1,0 +1,7 @@
+# Requested capabilities; resolve exact RPM names before use.
+Mesa-OpenGL
+Mesa-Vulkan
+AMD-VAAPI
+Intel-i965-VAAPI
+GPU-firmware
+Intel-microcode

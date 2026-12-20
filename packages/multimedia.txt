@@ -1,0 +1,5 @@
+# Requested capabilities; resolve exact RPM names before use.
+PipeWire
+WirePlumber
+FFmpeg
+multimedia-codecs

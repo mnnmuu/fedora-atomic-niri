@@ -1,0 +1,78 @@
+# Bootstrap runbook
+
+Use native Linux x86_64, Git, Bash, Just 1.60.0, ShellCheck, jq, Skopeo and
+rootless Podman 5 with subordinate IDs configured. On a clean checkout:
+
+```sh
+just check
+actionlint                  # optional local workflow check; use a current release
+just build
+podman image inspect localhost/fedora-atomic-niri:testing
+cat output/build.txt
+less output/rpms.txt
+```
+
+The build needs network access to Quay. It runs bootc lint and checks Fedora
+identity and release. Local edits are included in the context even though the
+revision label identifies HEAD. There is no package transaction or system overlay yet.
+CI also scans the OCI archive with Syft (release SHA-256 checked against GitHub)
+and saves SPDX JSON, the base index, build metadata and RPM inventory as `build-record`.
+Review the [runner inventory](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2604-Readme.md)
+and upstream release commits/checksums when updating pins.
+
+## GitHub
+
+Enable Actions and allow the pinned actions in `.github/workflows/bootc.yml`.
+Keep default token permissions read-only and fork secrets and write tokens disabled.
+Protect `main` against direct pushes, require `validate`, and review workflow,
+build and key changes. PRs to main, main pushes and manual dispatch validate.
+Leave `PUBLISH_TESTING` unset for validation only. After merge:
+
+```sh
+gh workflow run bootc.yml --ref main
+gh run list --workflow bootc.yml
+gh run view RUN_ID --log
+gh run download RUN_ID -n build-record -D output/ci
+```
+
+## Owner setup for testing publication
+
+Create a `testing` environment restricted to the **main branch only**, with
+required review. Allow package creation and give this repository Actions write
+access to the [GHCR package](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)
+if it already exists. Only the publish job requests `packages: write`.
+Use the existing signing key if provisioned. For initial provisioning only, use
+Cosign 3.1.5 on a trusted machine from the repository root:
+
+```sh
+umask 077
+keydir=$(mktemp -d)
+(cd "$keydir" && COSIGN_PASSWORD='' cosign generate-key-pair)
+gh secret set SIGNING_SECRET --env testing < "$keydir/cosign.key"
+cp "$keydir/cosign.pub" cosign.pub
+sha256sum cosign.pub
+```
+
+The template uses an empty password. Secure the private key offline and remove
+the temporary copy after backup. Commit only `cosign.pub` through review; share
+its fingerprint independently. Once merged, enable trusted main publication:
+
+```sh
+gh variable set PUBLISH_TESTING --body true
+gh workflow run bootc.yml --ref main
+```
+
+Approve only the intended main revision. The job checks the key pair, stages a
+unique candidate, signs via Cosign (public transparency log), verifies, then
+copies with `--preserve-digests`. A failure may leave an unsigned candidate.
+Never consume candidate tags. Set package visibility to public in package
+settings after first successful publication and check anonymous access.
+Use the digest in the job summary and an independently authenticated key:
+
+```sh
+ref=ghcr.io/mnnmuu/fedora-atomic-niri@sha256:REPLACE_WITH_64_HEX_DIGITS
+cosign verify --new-bundle-format=false --key cosign.pub "$ref"
+```
+
+This verifies the signed digest only. Host policy enforcement, boot and rollback
+need separate VM tests. To pause publication, `gh variable delete PUBLISH_TESTING`.

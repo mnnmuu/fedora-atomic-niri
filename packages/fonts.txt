@@ -1,0 +1,3 @@
+# Requested capabilities; resolve exact RPM names before use.
+Roboto
+Roboto-Mono

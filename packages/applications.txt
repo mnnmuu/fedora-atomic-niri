@@ -1,0 +1,12 @@
+# Requested capabilities; resolve exact RPM names before use.
+helix
+fish
+wezterm
+firefox
+yazi
+thunar
+ristretto
+atril
+mpv
+pavucontrol
+yad
