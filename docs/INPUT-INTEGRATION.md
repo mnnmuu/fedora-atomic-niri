@@ -19,13 +19,14 @@ act as the user. Session locking and session termination need explicit tests.
 Account/group provisioning for a newly installed user also needs validation.
 
 These requirements do not authorize broad `input` membership, world-readable
-devices, root execution of user-controlled commands, a permissive SELinux
-domain, or granting Espanso a filesystem-wide capability.
+devices, root execution of user-controlled commands or a permissive SELinux
+domain. The owner subsequently approved Terra and Espanso's file capability
+specifically; see [ADR 0008](decisions/0008.md).
 
 ## Espanso findings
 
-Research date: 2026-12-20. No package installed, input device opened,
-repository added, capability granted or service activated.
+Initial research date: 2026-12-20. The initial investigation installed nothing;
+subsequent approved implementation is recorded below.
 
 - [Upstream Linux installation](https://espanso.org/docs/install/linux/#install-on-wayland)
   describes **Espanso built with Wayland features**, not a separate fork.
@@ -36,13 +37,13 @@ repository added, capability granted or service activated.
   install the Debian package on this image.
 - The Fedora 45 Fedora/Updates metadata used in the inventory audit has no
   Espanso package. Upstream points Fedora users to third-party **Terra**
-  or a source build. Terra is not already approved for this project.
+  or a source build. Terra was not approved at the time of that investigation.
 - Terra's [Fedora 45 spec](https://github.com/terrapkg/packages/blob/f45/anda/tools/espanso-wayland/espanso-wayland.spec)
   names `espanso-wayland` 2.4.1-2, conflicts with `espanso-x11`, requires
   libxkbcommon, D-Bus, libnotify, wxGTK and wl-clipboard, and applies
   `%caps(cap_dac_override=pe)` to the executable. A spec is not proof of
   current published Fedora 45 RPM availability, signatures or solvability.
-  Those have not been verified here.
+  These were subsequently checked for the approved package; see ADR 0008.
 
 ### Niri and user configuration
 
@@ -66,12 +67,14 @@ Espanso detects triggers using evdev and injects through `/dev/uinput`;
 Wayland support is not permission-free. Upstream recommends
 `cap_dac_override+p`, temporarily raised for device initialization and then
 cleared. This capability bypasses filesystem DAC, not SELinux. Terra's spec
-sets both permitted and effective capability bits. Neither is adopted here.
+sets both permitted and effective capability bits. The owner subsequently
+approved retaining the Terra RPM's `cap_dac_override=ep`.
 
 The [worker initialization](https://github.com/espanso/espanso/blob/v2.4.1/espanso/src/cli/worker/engine/mod.rs)
 can continue without that capability if device access is otherwise available.
 That is a source-inspection finding, not a tested SELinux-compatible setup.
-Prefer testing scoped device permissions before considering any capability.
+The approved capability removes the need for DAC input-group grants for
+Espanso, but does not guarantee SELinux access.
 
 The [evdev detector](https://github.com/espanso/espanso/blob/v2.4.1/espanso-detect/src/evdev/mod.rs)
 enumerates devices at initialization and removes disconnected devices from
@@ -86,14 +89,22 @@ self-created virtual devices so restarting Espanso does not trigger a loop.
 These Linux interactions have not been established by the Windows-specific
 Kanata issues in Espanso's tracker.
 
-## Recommendation and approval gate
+## Source decision
 
-Prefer a **pinned upstream Wayland source build in a separate build stage**,
-subject to source approval, rather than adding Terra and inheriting its broad
-file capability. Review dependencies, locked Rust inputs, source hashes,
-license and supplemental provenance; keep compiler tools out of the final
-image. A scoped signed Terra RPM remains an alternative requiring separate
-repository/source and capability review.
+The owner chose **Terra's signed RPM with its existing file capability** over
+the proposed source build. [ADR 0008](decisions/0008.md) documents this explicit
+exception, trust, pins and repository scope. The image installs Espanso with
+Fedora dependencies and supplies an unenabled graphical-session user unit.
+After copying personal configs, enable/start it from a Niri session:
+
+```sh
+systemctl --user enable --now espanso.service
+```
+
+Do not also register a second service or compositor autostart for the same
+process. The image unit stops with `graphical-session.target`; its service
+must be allowed to gain the approved file capability. Do not run it as root.
+This is separate from Kanata/ydotool integration, which remains unfinished.
 
 Do not promise all three programs work together until an enforcing VM tests:
 
@@ -104,5 +115,5 @@ Do not promise all three programs work together until an enforcing VM tests:
 - ydotool socket ownership, cross-user denial, reboot and service ordering.
 - Lock/unlock, logout, and absence of unexpected SELinux denials.
 
-This investigation approves no external source, service activation or security
-exception. It does not expand the inventory audit's tested transaction.
+No service activation, publication or deployment is approved by this source
+decision. The initial inventory transaction did not include Espanso.

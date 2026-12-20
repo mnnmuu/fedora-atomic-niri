@@ -1,0 +1,8 @@
+[niri-terra]
+name=Terra (approved Espanso Wayland only)
+baseurl=https://repos.fyralabs.com/terra$releasever/
+enabled=0
+gpgcheck=1
+gpgkey=file:///usr/share/pki/rpm-gpg/niri-terra45.gpg
+skip_if_unavailable=False
+includepkgs=espanso-wayland

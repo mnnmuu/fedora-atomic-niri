@@ -40,3 +40,19 @@ yazi --version
 ya --version
 kanata --version
 ffmpeg -version
+
+# ADR 0008: owner-approved Terra package and its file capability.
+install -Dm0644 /ctx/system_files/etc/yum.repos.d/niri-terra.repo \
+    /etc/yum.repos.d/niri-terra.repo
+install -Dm0644 /ctx/system_files/usr/lib/systemd/user/espanso.service \
+    /usr/lib/systemd/user/espanso.service
+install -Dm0644 /ctx/system_files/usr/lib/modules-load.d/niri-uinput.conf \
+    /usr/lib/modules-load.d/niri-uinput.conf
+test "$(rpm -q --qf '%{VERSION}-%{RELEASE}' espanso-wayland)" = \
+    "$(python3 -c 'import json; print(json.load(open("/ctx/build_files/external.json"))["espanso"]["version"])')"
+test "$(getcap /usr/bin/espanso)" = '/usr/bin/espanso cap_dac_override=ep'
+rpm --verify espanso-wayland
+espanso --version
+runtime=$(mktemp -d)
+XDG_RUNTIME_DIR="$runtime" systemd-analyze --user verify /usr/lib/systemd/user/espanso.service
+rmdir "$runtime"
