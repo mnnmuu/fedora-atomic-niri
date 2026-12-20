@@ -3,9 +3,13 @@
 Personal Fedora bootc desktop image. Public source and GHCR image; x86_64. AI-first maintenance.
 
 **Status:** The [first signed testing image](docs/BOOTSTRAP.md#first-publication)
-contains the official Fedora bootc base only. The local M2 build passed
-[VM login, lock, unlock and logout tests](docs/VM.md#m2-results).
-Host signature enforcement, rollback and physical hardware remain untested.
+contains the official Fedora bootc base only. M2 is merged; its local build passed
+[VM login, lock, unlock and logout tests](docs/VM.md#m2-results). The scoped M3
+sources passed [local and post-retarget PR validation](docs/M3-VALIDATION.md);
+the full package inventory is not complete.
+[Persistent shutdown/reboot and basic WezTerm/Yazi checks](docs/FOUNDATION-VALIDATION.md)
+passed locally. A VM also booted signed M1 and rolled back to local M3.
+Production signature enforcement, forward upgrades and hardware remain untested.
 
 Start with AGENTS.md and docs/PROJECT.md. See docs/ROADMAP.md and tasks/001-bootstrap.md for implementation. Package files are candidate manifests, not verified DNF inputs.
 

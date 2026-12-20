@@ -28,7 +28,7 @@ and upstream release commits/checksums when updating pins.
 Enable Actions and allow the pinned actions in `.github/workflows/bootc.yml`.
 Keep default token permissions read-only and fork secrets and write tokens disabled.
 Protect `main` against direct pushes, require `validate`, and review workflow,
-build and key changes. PRs to main, main pushes and manual dispatch validate.
+build and key changes. PRs (including stacked reviews), main pushes and manual dispatch validate.
 Leave `PUBLISH_TESTING` unset for validation only. After merge:
 
 ```sh

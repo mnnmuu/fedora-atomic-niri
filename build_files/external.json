@@ -1,0 +1,34 @@
+{
+  "wezterm": {
+    "version": "20261218_131945_e832d45d-0",
+    "base": "https://download.copr.fedorainfracloud.org/results/wezfurlong/wezterm-nightly/fedora-45-x86_64/Packages/w/",
+    "rpms": {
+      "wezterm": "2bc2aad536a96522ab1e20bb44ba9e44bfa2c32b11c4afb06c4b9972f090b3a3",
+      "wezterm-common": "c5eb78fd64fafa02ee64de271d138db5deecb71b36afb6d85fa049d28f864cbe",
+      "wezterm-gui": "f5b0885e08fd5f7553bee974bb8e3a68b9ed26b4e3314a5ba793fdc851dba290",
+      "wezterm-mux-server": "bf5112a1b8e825b6972940b8cafbf117a83a64f175e79602984a157984d04a1d"
+    }
+  },
+  "yazi": {
+    "version": "26.9.1",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v26.9.1/yazi-x86_64-unknown-linux-gnu.zip",
+    "sha256": "a02fe91d3304294048c681f010f1100856872a4e98ecf6927328e888d40a6ad2"
+  },
+  "kanata": {
+    "version": "1.13.0",
+    "url": "https://github.com/jtroo/kanata/releases/download/v1.13.0/linux-binaries-x64.zip",
+    "sha256": "8b8ac0345bf2d4376b41366e4aa6b93dee6ff3af0d98f7a0848941440ecde6ef",
+    "license_url": "https://raw.githubusercontent.com/jtroo/kanata/a8f541695c405f49488d5cb0f7694b1da3ebcb7f/LICENSE",
+    "license_sha256": "a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b"
+  },
+  "keys": {
+    "wezterm": {
+      "url": "https://download.copr.fedorainfracloud.org/results/wezfurlong/wezterm-nightly/pubkey.gpg",
+      "sha256": "a9f11e7a9f64f76cd3bb257fb6864dc94b3b8e8ff536a3372f8d420994fc5c36"
+    },
+    "rpmfusion-free": {
+      "url": "https://download1.rpmfusion.org/free/fedora/RPM-GPG-KEY-rpmfusion-free-fedora-2020",
+      "sha256": "10fc0a3e1a0307e8088357a31a9c5e4e3d9f9e0b01db2b03b5790d949a47f3b3"
+    }
+  }
+}
