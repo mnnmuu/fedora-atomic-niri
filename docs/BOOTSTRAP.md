@@ -1,6 +1,6 @@
 # Bootstrap runbook
 
-Use native Linux x86_64, Git, Bash, Just 1.60.0, ShellCheck, jq, Skopeo and
+Use native Linux x86_64, Git, Bash, Python 3, Just 1.60.0, ShellCheck, jq, Skopeo and
 rootless Podman 5 with subordinate IDs configured. On a clean checkout:
 
 ```sh
@@ -12,9 +12,12 @@ cat output/build.txt
 less output/rpms.txt
 ```
 
-The build needs network access to Quay. It runs bootc lint and checks Fedora
+The build needs Quay, Fedora mirrors and GitHub codeload for
+[pinned UWSM](decisions/0006.md). It runs strict bootc lint and checks Fedora
 identity and release. Local edits are included in the context even though the
-revision label identifies HEAD. There is no package transaction or system overlay yet.
+revision label identifies HEAD. The [M2 package transaction](PACKAGES.md)
+and session defaults are applied at build time. UWSM's version appears in
+`output/build.txt` alongside the input image and revision.
 CI also scans the OCI archive with Syft (release SHA-256 checked against GitHub)
 and saves SPDX JSON, the base index, build metadata and RPM inventory as `build-record`.
 Review the [runner inventory](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2604-Readme.md)

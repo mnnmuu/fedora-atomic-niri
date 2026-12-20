@@ -8,8 +8,11 @@ Fedora 45 x86_64 metadata on 2026-12-20 listed `niri` 26.04-5.fc45,
 `greetd` and `greetd-selinux` 0.10.3-12.fc45, `tuigreet` 0.9.1-8.fc45
 and `swaylock` 1.8.6-1.fc45. These are observations, not version locks.
 The transaction in `build_files/build.sh` uses Fedora and Updates with
-weak dependencies disabled. It includes the Mesa EGL/DRI and GLES stack
-and UWSM's Python D-Bus and XDG bindings. See [ADR 0006](decisions/0006.md)
+weak dependencies disabled. It includes the Mesa EGL/DRI and GLES stack,
+`dbus-tools` for Niri's activation environment import and UWSM's Python
+D-Bus and XDG bindings. Fedora's Niri RPM requires `xwayland-satellite >= 0.7`
+even with weak dependencies disabled; it is present as a dependency.
+See [ADR 0006](decisions/0006.md)
 for the approved UWSM source exception and its separate build dependencies.
 
 Recheck inside the configured Fedora base:
