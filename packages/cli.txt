@@ -1,0 +1,20 @@
+# Requested capabilities; resolve exact RPM names before use.
+bat
+eza
+fastfetch
+fd
+fzf
+git
+trash-cli
+openssh
+gnupg
+ntfs-3g
+playerctl
+ripgrep
+wl-clipboard
+wtype
+ydotool
+xclip
+xsel
+yank
+zoxide

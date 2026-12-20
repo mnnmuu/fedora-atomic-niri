@@ -1,0 +1,3 @@
+# Project requirements
+
+Deliver a personal Fedora Atomic-style bootc image with the requested desktop applications and CLI tools preinstalled. Use the Fedora release configured in `image-template.env` (see [ADR 0004](decisions/0004.md)). Public repository `fedora-atomic-niri` and public GHCR image. Target one x86_64 desktop. Btrfs, no disk encryption; no printing or scanning functionality required. Keep personal configuration in a separate dotfiles repository. Fish interactive shell, WezTerm terminal, Helix editor, Firefox browser, Thunar/Yazi file managers, CopyQ clipboard manager. See package manifests for software intent. Proposed additions remain candidates, not approved requirements.

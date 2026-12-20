@@ -1,0 +1,3 @@
+# Package policy
+
+Files under packages/ describe requested software or capabilities, not yet verified RPM names. Resolve each against the target release before installing. Keep required and candidate entries separate; candidates need review before inclusion. Prefer official Fedora packages; document RPM Fusion and any approved external source. Verify dependency resolution and record installed RPM inventory. Do not assume a missing package can be replaced by an unrelated one. Resolve multimedia swaps explicitly and test thumbnailers, portals and GPU decoding. Avoid unnecessary host development dependencies; use containers for rapidly changing agent tools.

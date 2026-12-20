@@ -1,0 +1,11 @@
+# Requested capabilities; resolve exact RPM names before use.
+gnome-keyring
+xdg-utils
+xdg-user-dirs
+xdg-desktop-portal
+xdg-desktop-portal-gnome
+xdg-desktop-portal-gtk
+tumbler
+ffmpegthumbnailer
+gvfs
+udisks2
