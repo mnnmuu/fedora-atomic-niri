@@ -47,10 +47,25 @@ CI artifact collection. General SPDX completeness remains an M6 task.
 Yazi's optional preview dependencies are not all installed; no SVG/PDF/image
 preview or WezTerm visual compatibility claim is made.
 
-## Pending validation
+## VM and CI evidence
 
 The owner approved a new disposable Btrfs disk and offline VM tests under the
-same constrained installer exception. Boot/session results and stacked PR CI
-evidence will be recorded after completion. Browser playback, actual input
-remapping, host signature policy, reboot persistence, rollback and hardware
-decode remain separate work. Existing M2 shutdown/SELinux findings remain open.
+same constrained installer exception. The image digest above passed
+`just vm-smoke` and `just vm-session`: SELinux enforcing, Btrfs sysroot,
+expected bootc deployment, two PAM login/logout cycles, UWSM/Niri with
+`Virtual-1`, manual swaylock lock/unlock and successful QEMU exit.
+SPICE surface teardown warnings, busy `/etc` at shutdown and the previously
+documented bootupctl labeling AVCs persisted. No security exception was added.
+
+[Stacked PR #4](https://github.com/mnnmuu/fedora-atomic-niri/pull/4)
+[CI run 50642019080](https://github.com/mnnmuu/fedora-atomic-niri/actions/runs/50642019080)
+passed in 3m20s at head `e1f102d`, test merge `10e3dee`.
+The downloaded 823-RPM inventory hash, base digest, external-source manifest
+and all codec results matched the local records. This does not prove binary
+identity with the VM image. Only read-only validation ran; publication was
+skipped. The SPDX 2.3 file had 6,251 entries but did not identify UWSM,
+Yazi or Kanata as standalone packages; keep the supplemental provenance.
+
+Browser playback, actual input remapping, WezTerm GUI/Yazi previews,
+host signature policy, reboot persistence, rollback and hardware decode
+remain separate work. M3's full inventory is not complete.
