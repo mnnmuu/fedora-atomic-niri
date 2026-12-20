@@ -52,7 +52,8 @@ test "$(rpm -q --qf '%{VERSION}-%{RELEASE}' espanso-wayland)" = \
     "$(python3 -c 'import json; print(json.load(open("/ctx/build_files/external.json"))["espanso"]["version"])')"
 test "$(getcap /usr/bin/espanso)" = '/usr/bin/espanso cap_dac_override=ep'
 rpm --verify espanso-wayland
-espanso --version
+test "$(espanso --version)" = \
+    "$(python3 -c 'import json; print(json.load(open("/ctx/build_files/external.json"))["espanso"]["reported_version"])')"
+# This directory and generated unit-verification state are on the build's tmpfs.
 runtime=$(mktemp -d)
 XDG_RUNTIME_DIR="$runtime" systemd-analyze --user verify /usr/lib/systemd/user/espanso.service
-rmdir "$runtime"

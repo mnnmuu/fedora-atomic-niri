@@ -23,6 +23,7 @@
   },
   "espanso": {
     "version": "2.4.1-2.fc45",
+    "reported_version": "2.4.0",
     "url": "https://repos.fyralabs.com/terra45/espanso-wayland-0:2.4.1-2.fc45.x86_64.rpm",
     "sha256": "8a2ee49249254b632547b9bf89e7deabe55733c3b6303af343f24853bcc9f8b5"
   },
