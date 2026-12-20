@@ -22,3 +22,7 @@ dnf5 --repo=fedora --repo=updates repoquery --available --latest-limit=1 \
   niri greetd greetd-selinux tuigreet swaylock '*uwsm*'
 dnf5 --repo=fedora --repo=updates repoquery --available --whatprovides /usr/bin/uwsm
 ```
+
+The [M3 source investigation](M3-SOURCES.md) records external-source options,
+Haswell driver requirements, codec decisions and outstanding approval gates.
+It does not authorize adding repositories or installing the full inventory.
