@@ -74,5 +74,22 @@ ref=ghcr.io/mnnmuu/fedora-atomic-niri@sha256:REPLACE_WITH_64_HEX_DIGITS
 cosign verify --new-bundle-format=false --key cosign.pub "$ref"
 ```
 
-This verifies the signed digest only. Host policy enforcement, boot and rollback
-need separate VM tests. To pause publication, `gh variable delete PUBLISH_TESTING`.
+This verifies the signed digest only. Host enforcement and rollback need
+separate VM tests. To pause publication, `gh variable delete PUBLISH_TESTING`.
+
+## First publication
+
+On 2026-12-20, [PR validation](https://github.com/mnnmuu/fedora-atomic-niri/actions/runs/50611164625)
+and [main validation](https://github.com/mnnmuu/fedora-atomic-niri/actions/runs/50611843835)
+passed without publication. The approved [manual run](https://github.com/mnnmuu/fedora-atomic-niri/actions/runs/50612119759)
+built revision `9266a002d4c59fe0def15e7e32f9ed7aa9920e59` from the amd64
+digest in [ADR 0004](decisions/0004.md), recorded 540 RPMs and an SPDX 2.3
+SBOM, signed the candidate and advanced `testing`. Anonymous GHCR manifest
+and config retrieval confirmed the digest, platform and revision. Cosign
+3.1.5 verified the claims, signature and transparency log evidence locally.
+The legacy bundle flag is deprecated; review before upgrading.
+
+```sh
+ref=ghcr.io/mnnmuu/fedora-atomic-niri@sha256:1d61b485076b79cdccd523e9601fd417eee683d908c9161f8c29b31f68176f70
+cosign verify --new-bundle-format=false --key "$HOME/.local/share/fedora-atomic-niri/cosign.pub" "$ref"
+```

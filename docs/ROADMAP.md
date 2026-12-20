@@ -1,5 +1,9 @@
 # Roadmap
 
+M0 and M1 completed on 2026-12-20 ([evidence](BOOTSTRAP.md#first-publication)).
+M2 is in progress: [offline boot passed](VM.md#evidence-and-limitations-2026-12-20);
+the desktop session remains untested.
+
 - M0: Overlay bootstrap docs on upstream template; review conflicts and commit.
 - M1: Verify Fedora release/tag and template compatibility; build minimal bootc image, validate, sign and publish testing digest to GHCR.
 - M2: Boot in VM and log in through greetd/tuigreet to Niri via UWSM; test lock and session lifecycle.
