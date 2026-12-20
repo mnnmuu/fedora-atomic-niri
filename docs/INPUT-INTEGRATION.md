@@ -117,3 +117,42 @@ Do not promise all three programs work together until an enforcing VM tests:
 
 No service activation, publication or deployment is approved by this source
 decision. The initial inventory transaction did not include Espanso.
+
+## Terra implementation validation
+
+At revision `785c497`, `just build` passed using the same Fedora 45 amd64
+base as scoped M3:
+`sha256:5d2fe31a798dbbaf40d70d5dba92da194b52fe92879f60a07a0fdd8e12cdcd79`.
+The local image digest is
+`sha256:ff91ba4af7f01861af2e70051903fc21acd612bd5f80de647af389712c30c811`.
+This is an unsigned local test image, not a publication.
+
+- Espanso's pinned RPM validated in an isolated RPM database with only the
+  pinned Terra 45 key. The key bytes matched the signed Terra key RPM.
+- Final `rpm --verify espanso-wayland` passed; `getcap` reported the approved
+  `cap_dac_override=ep`. Both RPM and self-reported versions matched the
+  manifest, including the upstream version discrepancy recorded in ADR 0008.
+- The user unit passed `systemd-analyze --user verify`. A temporary runtime
+  directory was needed inside the build container; its generated files
+  remain on the build's temporary filesystem, not in the image.
+- No global user-service enablement links were present in the final image.
+  No service was started on the host.
+- An explicit DNF query of `niri-terra` returned only `espanso-wayland`;
+  the default enabled-repository list did not include Terra.
+- Strict bootc lint passed 14 checks, skipped one. All existing software
+  codec round-trips and GStreamer registration checks passed.
+- Inventory grew from 823 to 834 entries: Espanso, nine Fedora dependencies
+  and the Terra public-key RPM-database entry. No previous RPM was removed.
+  Inventory SHA-256:
+  `1ec5efc88cd9628e894d5d4fe6ad027d46f577cf1b0c98e6309f5af9befecba7`.
+- `just check`, `actionlint` and `git diff --check` passed.
+
+The first full build failed because cleanup tried to remove a nonempty
+unit-verification directory. The corrected build uses the existing tmpfs
+lifetime instead; the failure was not suppressed. Private build logs:
+`/tmp/opencode/espanso-build{,2}.log`. Repository-check evidence:
+`/tmp/opencode/espanso-repo-check.log`.
+
+No new image boot, expansion, actual evdev/uinput access, service lifecycle,
+lock safety, hotplug or Kanata/ydotool combination was tested in this pass.
+These remain integration work; the build does not prove runtime readiness.

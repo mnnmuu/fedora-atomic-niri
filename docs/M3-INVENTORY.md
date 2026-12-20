@@ -4,6 +4,9 @@ The 65-entry audit below predates the owner's addition of `espanso-wayland`
 (now 66 required entries). That source and the input-integration requirements
 are investigated in [input integration](INPUT-INTEGRATION.md); the Espanso
 addition is not included in these Fedora solver results.
+The [subsequent Espanso build](INPUT-INTEGRATION.md#terra-implementation-validation)
+also adds the previously missing `wl-clipboard` as a required dependency;
+the table below deliberately retains its original pre-install snapshot.
 
 2026-12-20, Fedora 45 x86_64. Of 65 requested capabilities across eight
 manifests, 19 have software present and 46 need packages. All 46 resolved
