@@ -3,6 +3,7 @@ niri
 uwsm
 greetd
 tuigreet
+swaylock
 kanata
 waybar
 rofi

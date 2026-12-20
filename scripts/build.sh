@@ -28,5 +28,7 @@ podman run --rm --network=none --entrypoint /usr/bin/bash "$image" \
 podman run --rm --network=none --entrypoint /usr/bin/rpm "$image" \
     -qa --qf '%{NAME}-%{EPOCHNUM}:%{VERSION}-%{RELEASE}.%{ARCH}\n' | LC_ALL=C sort > output/rpms.txt
 test -s output/rpms.txt
-printf 'revision=%s\nbase=%s:%s\nplatform_digest=%s\n' \
-    "$revision" "$repo" "$FEDORA_VERSION" "$digest" | tee output/build.txt
+# UWSM is staged from source and is absent from the RPM inventory.
+uwsm=$(podman run --rm --network=none --entrypoint /usr/bin/uwsm "$image" --version)
+printf 'revision=%s\nbase=%s:%s\nplatform_digest=%s\nsource_install=%s\n' \
+    "$revision" "$repo" "$FEDORA_VERSION" "$digest" "$uwsm" | tee output/build.txt

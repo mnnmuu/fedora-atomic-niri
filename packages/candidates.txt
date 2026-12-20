@@ -1,6 +1,5 @@
 # Proposed additions; review before installation
 xwayland-satellite
-swaylock
 swayidle
 polkit-gnome
 grim
