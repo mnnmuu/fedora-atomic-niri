@@ -1,5 +1,10 @@
 # Required package audit after PR #4
 
+The 65-entry audit below predates the owner's addition of `espanso-wayland`
+(now 66 required entries). That source and the input-integration requirements
+are investigated in [input integration](INPUT-INTEGRATION.md); the Espanso
+addition is not included in these Fedora solver results.
+
 2026-12-20, Fedora 45 x86_64. Of 65 requested capabilities across eight
 manifests, 19 have software present and 46 need packages. All 46 resolved
 from Fedora and Updates. Presence includes inactive software and drivers
@@ -84,8 +89,11 @@ Recheck the resulting inventory before planning the next group.
   registers virtual keyboard, data control and gamma control interfaces.
   Test `wtype`, [CopyQ limitations](https://github.com/hluk/CopyQ/blob/master/docs/known-issues.rst)
   and `wlsunset` in session; the prior VM output lacked a gamma LUT.
-- Defer `ydotool` to the input review if needed: it includes a system
+- Include `ydotool` in the input integration work: it includes a system
   service and `ydotoold`. Inspect presets and device rules before installation.
-  No broad input access or Kanata activation is approved. Fedora provides
+  The owner requests image-provided integration, all keyboards for Kanata,
+  and user-controlled enable/start with personal configs. This does not
+  approve a broad input group, elevated file capability or security exception.
+  Fedora provides
   `tailscale` including `tailscaled.service`; keep its identity and
   Syncthing state outside the image. No vendor repository is needed.
