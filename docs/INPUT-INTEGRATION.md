@@ -191,4 +191,5 @@ lifetime instead; the failure was not suppressed. Private build logs:
 That build pass did not test runtime readiness. Subsequent
 [enforcing-VM checks](INPUT-VM.md) verified WezTerm expansion and session
 lifecycle, and confirmed the restart requirement for a hotplugged keyboard.
-Browser, lock-time expansion and Kanata/ydotool combination tests remain open.
+Combined service results are also recorded there. Browser and lock-time
+expansion remain separate checks.

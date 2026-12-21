@@ -67,3 +67,27 @@ as successful hotplug, clipboard or shutdown tests.
 Firefox is absent from this image, so browser expansion/app filters are not
 tested. Kanata/ydotool combinations, socket isolation, physical/Bluetooth
 hotplug and lock-time expansion behavior remain separate checks.
+
+## Combined input services, revision `9420e2a`
+
+An enforcing guest booted the exported archive at
+`sha256:4f99ab22492b2077ef022b359702cb2bcf907c61402c6ba299ccaa279aa6e300`.
+The guest fixture mapped `q` to `z`. WezTerm received `z` from the emulated
+keyboard and `q` from `ydotool type --file` using the session environment.
+Espanso expanded through Kanata after restarting Espanso. Kanata registered
+the synthetic hotplug keyboard, and its trigger expanded **before** another
+Espanso restart. This relies on Kanata keeping its output device alive.
+Lock/unlock and logout completed; lock-time injection safety remains untested.
+
+Both services ran as UID 1000 with zero effective capabilities and
+NoNewPrivileges. An ordinary owner process was denied direct reads of
+`/dev/uinput` and the keyboard (`event1`). A second account received
+PermissionError connecting to the 0600 socket in its 0700 directory.
+An initial probe raced socket creation; the repeat waited for the socket.
+No input-service AVC appeared in the captured journal.
+
+On cold boot and again after a guest-requested reboot, both system instances
+were active, the private socket permissions persisted, the packaged daemon
+was masked and Espanso was enabled but absent before login. The earlier
+interactive harness reissued `enable --now`; that alone cannot demonstrate
+automatic Espanso startup.
