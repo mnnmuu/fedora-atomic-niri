@@ -1,0 +1,11 @@
+SUBSYSTEM=="misc", KERNEL=="uinput", GROUP="niri-uinput", MODE="0660"
+
+SUBSYSTEM!="input", GOTO="niri_keyboard_end"
+KERNEL!="event*", GOTO="niri_keyboard_end"
+ENV{ID_INPUT_KEYBOARD}!="1", GOTO="niri_keyboard_end"
+# Do not let Kanata grab the standard output devices of these injectors.
+ATTRS{name}=="kanata", GOTO="niri_keyboard_end"
+ATTRS{name}=="Espanso virtual device", GOTO="niri_keyboard_end"
+ATTRS{name}=="ydotoold virtual device", GOTO="niri_keyboard_end"
+GROUP="niri-keyboard", MODE="0660"
+LABEL="niri_keyboard_end"

@@ -1,0 +1,30 @@
+[Unit]
+Description=Private ydotool daemon for %i
+Documentation=https://github.com/ReimuNotMoe/ydotool
+After=systemd-modules-load.service
+
+[Service]
+User=%i
+SupplementaryGroups=niri-uinput
+RuntimeDirectory=ydotool-%i
+RuntimeDirectoryMode=0700
+ExecStart=/usr/bin/ydotoold --socket-path=/run/ydotool-%i/socket --socket-perm=0600
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=5
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+DevicePolicy=closed
+DeviceAllow=/dev/uinput rw
+
+[Install]
+WantedBy=multi-user.target

@@ -2,8 +2,8 @@
 
 M0 and M1 completed on 2026-12-20 ([evidence](BOOTSTRAP.md#first-publication)).
 M2 passed locally on 2026-12-20 ([VM evidence and open issues](VM.md#m2-results)).
-M2 is merged through PR #3. Scoped M3 PR #4 now targets main and its
-post-retarget CI passed; see [M3 validation](M3-VALIDATION.md).
+M2 and scoped M3 merged through PRs #3 and #4. Main validation passed;
+see [M3 validation](M3-VALIDATION.md) and the [inventory audit](M3-INVENTORY.md).
 Publication of the expanded image remains unapproved.
 
 - M0: Overlay bootstrap docs on upstream template; review conflicts and commit.

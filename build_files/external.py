@@ -36,6 +36,10 @@ for name, digest in lock["wezterm"]["rpms"].items():
     path = f"/tmp/external/{filename}"
     write(path, fetch(lock["wezterm"]["base"] + filename, digest))
     rpms.append(path)
+espanso = lock["espanso"]
+path = "/tmp/external/espanso-wayland.rpm"
+write(path, fetch(espanso["url"], espanso["sha256"]))
+rpms.append(path)
 subprocess.run(["rpmkeys", "--checksig", *rpms], check=True)
 subprocess.run([
     "dnf5", "-y", "--repo=fedora", "--repo=updates",

@@ -21,7 +21,17 @@
     "license_url": "https://raw.githubusercontent.com/jtroo/kanata/a8f541695c405f49488d5cb0f7694b1da3ebcb7f/LICENSE",
     "license_sha256": "a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b"
   },
+  "espanso": {
+    "version": "2.4.1-2.fc45",
+    "reported_version": "2.4.0",
+    "url": "https://repos.fyralabs.com/terra45/espanso-wayland-0:2.4.1-2.fc45.x86_64.rpm",
+    "sha256": "8a2ee49249254b632547b9bf89e7deabe55733c3b6303af343f24853bcc9f8b5"
+  },
   "keys": {
+    "terra45": {
+      "url": "https://raw.githubusercontent.com/terrapkg/packages/41c5153241bfae15cc8fd66bc4e450871cf9a6a5/anda/terra/gpg-keys/RPM-GPG-KEY-terra45",
+      "sha256": "411e0c66b22a3f3d79651c05b13c0dbcd9edd72f6839e5e33d1fd5e1c6248f7b"
+    },
     "wezterm": {
       "url": "https://download.copr.fedorainfracloud.org/results/wezfurlong/wezterm-nightly/pubkey.gpg",
       "sha256": "a9f11e7a9f64f76cd3bb257fb6864dc94b3b8e8ff536a3372f8d420994fc5c36"

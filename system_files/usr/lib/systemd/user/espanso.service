@@ -1,0 +1,15 @@
+[Unit]
+Description=Espanso Wayland text expander
+Documentation=https://espanso.org/docs/
+PartOf=graphical-session.target
+After=graphical-session-pre.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+ExecStart=/usr/bin/espanso launcher
+Restart=on-failure
+RestartSec=3
+# NoNewPrivileges would prevent the owner-approved file capability.
+
+[Install]
+WantedBy=graphical-session.target

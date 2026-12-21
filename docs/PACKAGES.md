@@ -1,5 +1,8 @@
 # Package policy
 
+See the [post-merge M3 inventory](M3-INVENTORY.md) for the complete
+manifest mapping, Fedora 45 dry runs and remaining integration checks.
+
 Files under packages/ describe requested software or capabilities, not yet verified RPM names. Resolve each against the target release before installing. Keep required and candidate entries separate; candidates need review before inclusion. Prefer official Fedora packages; document RPM Fusion and any approved external source. Verify dependency resolution and record installed RPM inventory. Do not assume a missing package can be replaced by an unrelated one. Resolve multimedia swaps explicitly and test thumbnailers, portals and GPU decoding. Avoid unnecessary host development dependencies; use containers for rapidly changing agent tools.
 
 ## M2 resolution
@@ -42,3 +45,14 @@ M3 is **not complete**. Yazi currently has `file`, FFmpeg and its binaries,
 not the full optional preview/search tool set. Other requested applications,
 CLI tools, portals, audio and services still need installation and integration
 tests. Kanata is installed but inactive; device permissions are unchanged.
+
+## Espanso addition
+
+[ADR 0008](decisions/0008.md) approves Terra's pinned Espanso Wayland RPM
+and its existing `cap_dac_override=ep`. All nine added dependencies resolve
+from Fedora/Updates. Only a disabled Espanso-only Terra repo is provided;
+no Terra release package, extra repos or library replacements are installed.
+RPM signature verification and local-package checks stay enabled. The
+external manifest records the artifact/key pins, and the build verifies the
+installed version, RPM contents, file capability and user-unit syntax.
+See [input integration](INPUT-INTEGRATION.md) for activation and limitations.

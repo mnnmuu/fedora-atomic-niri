@@ -10,3 +10,4 @@ rofi
 swaync
 wlsunset
 copyq
+espanso-wayland
